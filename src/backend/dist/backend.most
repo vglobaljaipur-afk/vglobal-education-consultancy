@@ -1,0 +1,74 @@
+// Version: 1.0.0
+type BlogPost__543622485 =
+  {
+    author : Text;
+    category : Text;
+    content : Text;
+    date : Time__900049286;
+    title : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Enquiry__415520819 =
+  {
+    country : Text;
+    email : Text;
+    message : Text;
+    name : Text;
+    phone : Text;
+    timestamp : Time__900049286
+  };
+type Event__492135844 =
+  {date : Time__900049286; description : Text; location : Text; title : Text};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Principal__224692764 = Principal;
+type Principal__390546707 = Principal__224692764;
+type Testimonial__393323594 =
+  {
+    country : Text;
+    rating : Nat;
+    studentName : Text;
+    text : Text;
+    university : Text
+  };
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+actor {
+  stable admins :
+    {
+      var root : Node__46230540<Principal__390546707, ()>;
+      var size : Nat__490723111
+    };
+  stable var blogPostCounter : Nat;
+  stable blogPosts :
+    {
+      var root : Node__46230540<Nat, BlogPost__543622485>;
+      var size : Nat__490723111
+    };
+  stable enquiries :
+    {
+      var root : Node__46230540<Nat, Enquiry__415520819>;
+      var size : Nat__490723111
+    };
+  stable var enquiryCounter : Nat;
+  stable var eventCounter : Nat;
+  stable events :
+    {
+      var root : Node__46230540<Nat, Event__492135844>;
+      var size : Nat__490723111
+    };
+  stable var testimonialCounter : Nat;
+  stable testimonials :
+    {
+      var root : Node__46230540<Nat, Testimonial__393323594>;
+      var size : Nat__490723111
+    }
+};

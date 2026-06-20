@@ -1,0 +1,44 @@
+type Time = int;
+type Testimonial = 
+ record {
+   country: text;
+   rating: nat;
+   studentName: text;
+   "text": text;
+   university: text;
+ };
+type Event = 
+ record {
+   date: Time;
+   description: text;
+   location: text;
+   title: text;
+ };
+type Enquiry = 
+ record {
+   country: text;
+   email: text;
+   message: text;
+   name: text;
+   phone: text;
+   timestamp: Time;
+ };
+type BlogPost = 
+ record {
+   author: text;
+   category: text;
+   content: text;
+   date: Time;
+   title: text;
+ };
+service : {
+  addAdmin: (newAdmin: principal) -> ();
+  addBlogPost: (post: BlogPost) -> (nat);
+  addEvent: (event: Event) -> (nat);
+  addTestimonial: (testimonial: Testimonial) -> (nat);
+  getAllBlogPosts: () -> (vec BlogPost) query;
+  getAllEnquiries: () -> (vec Enquiry);
+  getAllEvents: () -> (vec Event) query;
+  getAllTestimonials: () -> (vec Testimonial) query;
+  submitEnquiry: (input: Enquiry) -> (nat);
+}
